@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj_https-github-com-britrik-i18next_04234973d5",
+  "name": "i18next-mcp-server",
+  "rootPath": "/Users/homemacbookpro/repos/i18next-mcp-server",
+  "git": {
+    "remoteUrl": "https://github.com/britrik/i18next-mcp-server.git",
+    "defaultBranch": "main",
+    "currentBranch": "main",
+    "headSha": "c650aca6373bcc81c209646bae9af099b77b75b9"
+  },
+  "detected": {
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "frameworks": [
+      "vitest"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "commands": {
+      "typecheck": null,
+      "lint": "npm run lint",
+      "format": "npm run format",
+      "test": "npm run test"
+    }
+  },
+  "createdAt": "2026-05-17T09:08:25.589Z",
+  "updatedAt": "2026-05-17T09:08:25.589Z"
+}

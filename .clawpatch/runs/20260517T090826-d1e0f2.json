@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "runId": "20260517T090826-d1e0f2",
+  "command": "review",
+  "args": [
+    "review"
+  ],
+  "rootPath": "/Users/homemacbookpro/repos/i18next-mcp-server",
+  "headSha": "c650aca6373bcc81c209646bae9af099b77b75b9",
+  "startedAt": "2026-05-17T09:08:26.131Z",
+  "finishedAt": "2026-05-17T09:09:33.722Z",
+  "status": "completed",
+  "claimedFeatureIds": [
+    "feat_cli-command_66e4a26bfb"
+  ],
+  "findingIds": [
+    "fnd_sig-feat-cli-command-66e4a26bfb-_a6ea263009",
+    "fnd_sig-feat-cli-command-66e4a26bfb-_f73a35a147",
+    "fnd_sig-feat-cli-command-66e4a26bfb-_e22ee7d6b8",
+    "fnd_sig-feat-cli-command-66e4a26bfb-_da6488dc91"
+  ],
+  "patchAttemptIds": [],
+  "errors": []
+}

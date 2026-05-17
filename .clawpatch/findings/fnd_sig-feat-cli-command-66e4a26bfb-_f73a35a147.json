@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "findingId": "fnd_sig-feat-cli-command-66e4a26bfb-_f73a35a147",
+  "featureId": "feat_cli-command_66e4a26bfb",
+  "title": "`validate_files` cannot report per-file parse failures and may fail the whole command before producing results",
+  "category": "api-contract",
+  "severity": "high",
+  "confidence": "high",
+  "triage": "contract-mismatch",
+  "evidence": [
+    {
+      "path": "src/index.ts",
+      "startLine": 698,
+      "endLine": 700,
+      "symbol": "handleValidateFiles",
+      "quote": "const files = await this.fileManager.loadAllTranslationFiles();\nconst results = {"
+    },
+    {
+      "path": "src/index.ts",
+      "startLine": 708,
+      "endLine": 719,
+      "symbol": "handleValidateFiles",
+      "quote": "for (const file of files) {\n  try {\n    // File loaded successfully means JSON is valid\n    results.validFiles++;\n  } catch (error) {\n    results.valid = false; ...\n  }\n}"
+    }
+  ],
+  "reasoning": "The handler advertises file validation with issue reporting, but it eagerly loads every file before building results. If loading throws on malformed JSON, the method exits into the top-level error handler and never returns structured validation output. If loading succeeds, the loop body does no work that can throw, so every file is counted as valid and the catch branch is unreachable. Either way, the command does not implement the per-file validation contract it describes.",
+  "reproduction": null,
+  "recommendation": "Validate files individually inside the loop, catching parse/structure errors per file and accumulating them into the returned result instead of relying on a bulk load call.",
+  "whyTestsDoNotAlreadyCoverThis": "No linked tests cover malformed translation files or the shape of `validate_files` error reporting.",
+  "suggestedRegressionTest": "Create one valid and one malformed translation file, invoke `validate_files`, and assert the response reports one invalid file in `issues` without failing the entire tool call.",
+  "minimumFixScope": "src/index.ts handleValidateFiles",
+  "status": "open",
+  "history": [],
+  "signature": "sig_feat-cli-command-66e4a26bfb_29cb5db9fd",
+  "linkedPatchAttemptIds": [],
+  "createdByRunId": "20260517T090826-d1e0f2",
+  "createdAt": "2026-05-17T09:09:33.714Z",
+  "updatedAt": "2026-05-17T09:09:33.714Z"
+}

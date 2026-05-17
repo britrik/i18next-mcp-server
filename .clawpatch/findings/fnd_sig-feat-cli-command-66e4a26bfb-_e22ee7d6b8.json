@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "findingId": "fnd_sig-feat-cli-command-66e4a26bfb-_e22ee7d6b8",
+  "featureId": "feat_cli-command_66e4a26bfb",
+  "title": "`scan_code_for_missing_keys` accepts `sourceCodePaths` but ignores it when invoking the scanner",
+  "category": "api-contract",
+  "severity": "medium",
+  "confidence": "high",
+  "triage": "contract-mismatch",
+  "evidence": [
+    {
+      "path": "src/index.ts",
+      "startLine": 390,
+      "endLine": 395,
+      "symbol": null,
+      "quote": "sourceCodePaths: {\n  type: 'array',\n  items: { type: 'string' },\n  description: 'Paths to source code directories to scan',\n  default: ['src/']\n}"
+    },
+    {
+      "path": "src/index.ts",
+      "startLine": 1205,
+      "endLine": 1215,
+      "symbol": "handleScanCodeForMissingKeys",
+      "quote": "z.object({\n  sourceCodePaths: z.array(z.string()).optional(),\n}).parse(args || {});\n...\nconst scanResult = await this.scannerIntegration.scanCodebase({ extract: true });"
+    }
+  ],
+  "reasoning": "The tool schema promises caller-controlled scan roots, but the handler only validates the field and then drops it. Clients cannot restrict scanning to the requested paths, so results may include the wrong codebase scope and the API behaves contrary to its advertised input contract.",
+  "reproduction": null,
+  "recommendation": "Parse into a variable and pass `sourceCodePaths` through to `scanCodebase`, or remove the parameter from the schema until it is supported.",
+  "whyTestsDoNotAlreadyCoverThis": "No provided tests assert that custom `sourceCodePaths` changes scanner behavior.",
+  "suggestedRegressionTest": "Invoke `scan_code_for_missing_keys` with a custom path set and assert the scanner receives those paths or that only files under those paths are reported as scanned.",
+  "minimumFixScope": "src/index.ts handleScanCodeForMissingKeys and tool schema wiring",
+  "status": "open",
+  "history": [],
+  "signature": "sig_feat-cli-command-66e4a26bfb_85fc99618f",
+  "linkedPatchAttemptIds": [],
+  "createdByRunId": "20260517T090826-d1e0f2",
+  "createdAt": "2026-05-17T09:09:33.714Z",
+  "updatedAt": "2026-05-17T09:09:33.714Z"
+}

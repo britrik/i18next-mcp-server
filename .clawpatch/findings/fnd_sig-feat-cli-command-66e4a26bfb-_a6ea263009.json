@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "findingId": "fnd_sig-feat-cli-command-66e4a26bfb-_a6ea263009",
+  "featureId": "feat_cli-command_66e4a26bfb",
+  "title": "Concurrent tool calls fail during first-run initialization instead of waiting for shared setup",
+  "category": "concurrency",
+  "severity": "medium",
+  "confidence": "high",
+  "triage": "confirmed-bug",
+  "evidence": [
+    {
+      "path": "src/index.ts",
+      "startLine": 404,
+      "endLine": 408,
+      "symbol": null,
+      "quote": "this.server.setRequestHandler(CallToolRequestSchema, async (request) => {\n  ...\n  await this.ensureInitialized();"
+    },
+    {
+      "path": "src/index.ts",
+      "startLine": 517,
+      "endLine": 520,
+      "symbol": "ensureInitialized",
+      "quote": "if (this.isInitializing) {\n  throw new Error('Initialization already in progress');\n}"
+    }
+  ],
+  "reasoning": "The CLI serves tool requests through a shared server instance, but any second request arriving while the first request is still initializing immediately returns an error instead of awaiting the same initialization work. That creates a startup race where otherwise valid requests fail nondeterministically under parallel clients.",
+  "reproduction": null,
+  "recommendation": "Replace the boolean gate with a shared initialization promise and have concurrent callers await it. Only fail when the underlying initialization promise rejects.",
+  "whyTestsDoNotAlreadyCoverThis": "No tests were provided for concurrent tool invocation during startup, so there is no evidence this first-request race is exercised.",
+  "suggestedRegressionTest": "Start two CallTool requests against a fresh server before initialization completes and assert both succeed, with configuration/managers initialized only once.",
+  "minimumFixScope": "src/index.ts ensureInitialized/request handling",
+  "status": "open",
+  "history": [],
+  "signature": "sig_feat-cli-command-66e4a26bfb_15909d1e3a",
+  "linkedPatchAttemptIds": [],
+  "createdByRunId": "20260517T090826-d1e0f2",
+  "createdAt": "2026-05-17T09:09:33.714Z",
+  "updatedAt": "2026-05-17T09:09:33.714Z"
+}

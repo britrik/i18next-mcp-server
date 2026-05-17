@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "findingId": "fnd_sig-feat-cli-command-66e4a26bfb-_da6488dc91",
+  "featureId": "feat_cli-command_66e4a26bfb",
+  "title": "CLI and server versions are hard-coded inconsistently in the entrypoint",
+  "category": "build-release",
+  "severity": "low",
+  "confidence": "high",
+  "triage": "risk",
+  "evidence": [
+    {
+      "path": "src/index.ts",
+      "startLine": 46,
+      "endLine": 49,
+      "symbol": "constructor",
+      "quote": "{\n  name: 'i18next-translation-server',\n  version: '1.0.0',\n}"
+    },
+    {
+      "path": "src/index.ts",
+      "startLine": 1332,
+      "endLine": 1333,
+      "symbol": "main",
+      "quote": "i18next MCP Server v1.0.8"
+    },
+    {
+      "path": "src/index.ts",
+      "startLine": 1388,
+      "endLine": 1389,
+      "symbol": "main",
+      "quote": "console.log('1.0.8');"
+    }
+  ],
+  "reasoning": "The same CLI entrypoint reports different versions depending on code path. Release metadata that diverges inside one file is easy to ship accidentally, which can confuse MCP clients, support, and automation that relies on `--version` or server metadata.",
+  "reproduction": null,
+  "recommendation": "Source the version from package metadata at build time or define one constant used by the MCP server metadata, help text, and `--version` output.",
+  "whyTestsDoNotAlreadyCoverThis": "No tests were provided to compare `--version`, help output, and server metadata for consistency.",
+  "suggestedRegressionTest": "Assert that the server metadata version, help banner version, and `--version` output all match a single expected value.",
+  "minimumFixScope": "src/index.ts version reporting",
+  "status": "open",
+  "history": [],
+  "signature": "sig_feat-cli-command-66e4a26bfb_9ccc31fef4",
+  "linkedPatchAttemptIds": [],
+  "createdByRunId": "20260517T090826-d1e0f2",
+  "createdAt": "2026-05-17T09:09:33.714Z",
+  "updatedAt": "2026-05-17T09:09:33.714Z"
+}
